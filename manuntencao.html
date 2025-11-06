@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle de Embalagens | Manutenção</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/embalagens.css">
+  <link rel="icon" type="image/png" href="./assets/marcopolo-icon.png">
+
+  <style>
+    /* =========================
+       🎨 ESTILO FORMULÁRIO MANUTENÇÃO
+       ========================= */
+    .manutencao-card {
+      background: var(--color-white);
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      padding: 35px 45px;
+      max-width: 550px;
+      margin: 120px auto 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .manutencao-card h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .manutencao-card p.subtitle {
+      text-align: center;
+      color: var(--color-subtext);
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .manutencao-card .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .manutencao-card label {
+      font-weight: 600;
+      color: var(--color-text);
+      font-size: 0.95rem;
+    }
+
+    .manutencao-card input {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      font-size: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .manutencao-card input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 8px rgba(255, 140, 0, 0.25);
+      outline: none;
+    }
+
+    .manutencao-card button {
+      width: 100%;
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 0;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .manutencao-card button:hover {
+      background: var(--color-primary-light);
+      transform: translateY(-1px);
+    }
+
+    .manutencao-card #msg {
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    /* ========================= RESPONSIVO ========================= */
+    @media (max-width: 700px) {
+      .manutencao-card {
+        padding: 28px 22px;
+        margin: 100px 15px 30px;
+      }
+      .manutencao-card h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="home">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <img src="./assets/marcopolo.svg" alt="Logo" class="header-logo" id="logoManutencao">
+    </div>
+
+    <nav class="header-categories">
+      <button class="tab-btn" onclick="window.location='index.html'">Geral</button>
+      <button class="tab-btn" onclick="window.location='entrada.html'">Entrada</button>
+      <button class="tab-btn" onclick="window.location='saida.html'">Saída</button>
+      <button class="tab-btn active">Manutenção</button>
+    </nav>
+
+    <!-- 🔍 Barra de busca (decorativa) -->
+    <div class="search-wrapper">
+      <span class="search-icon"><i class="bi bi-search"></i></span>
+      <input type="text" placeholder="Buscar código ou equipe..." disabled style="opacity:0.5;">
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <section class="manutencao-card">
+      <h2><i class="bi bi-tools"></i> Manutenção de Embalagem</h2>
+      <p class="subtitle">Use este formulário para registrar o envio ou retorno de uma embalagem em manutenção.</p>
+
+      <div class="input-group">
+        <label for="codigo">Código (ID)</label>
+        <input type="text" id="codigo" placeholder="Ex: EMB12345" required>
+      </div>
+
+      <div class="input-group">
+        <label for="local">Local (Equipe que solicita)</label>
+        <input type="text" id="local" placeholder="Ex: Equipe A" required>
+      </div>
+
+      <button id="btnRegistrarManutencao">
+        <i class="bi bi-wrench-adjustable-circle"></i> Registrar Manutenção
+      </button>
+
+      <p id="msg"></p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/manutencao.js"></script>
+</body>
+</html>

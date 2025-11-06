@@ -1,0 +1,406 @@
+/* =========================
+   🎨 CONTROLE DE EMBALAGENS
+   ========================= */
+
+body.home .header {
+  background: var(--color-primary);
+  border: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  color: #fff;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.header-left img.header-logo {
+  height: 38px;
+  cursor: pointer;
+}
+
+.header-categories {
+  display: flex;
+  gap: 10px;
+}
+
+.header-categories .tab-btn {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.header-categories .tab-btn.active {
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+.header-categories .tab-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.search-wrapper {
+  position: relative;
+}
+
+.search-wrapper input {
+  border-radius: 20px;
+  border: none;
+  padding: 8px 14px 8px 36px;
+  font-size: 0.9rem;
+}
+
+.search-wrapper .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+}
+
+/* ========================= FILTROS ========================= */
+.filter-section {
+  margin: 90px auto 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.filter-section select,
+.filter-section input[type="text"],
+.filter-section input[type="date"] {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.filter-section button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ========================= LISTA ========================= */
+.embalagens-list {
+  background: var(--color-white);
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.embalagens-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  transition: all 0.25s ease;
+}
+
+.embalagens-item:hover {
+  transform: scale(1.01);
+  background: #fff8f0;
+}
+
+.embalagens-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.embalagens-info strong {
+  color: var(--color-primary);
+}
+
+.embalagens-info small {
+  color: var(--color-subtext);
+}
+
+
+
+
+/* =========================
+   📱 HEADER RESPONSIVO
+   ========================= */
+
+/* 🔹 Ajuste general para pantallas medianas */
+@media (max-width: 900px) {
+  .header {
+    padding: 0 15px;
+  }
+
+  .header-left img.header-logo {
+    height: 32px;
+  }
+
+  .search-wrapper input {
+    max-width: 220px;
+  }
+}
+
+/* 🔹 Ocultar categorías en pantallas pequeñas */
+@media (max-width: 750px) {
+  .header-categories {
+    display: none !important;
+  }
+
+  .header {
+    justify-content: space-between;
+  }
+
+  .search-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .search-wrapper input {
+    width: 100%;
+    max-width: 260px;
+    font-size: 0.9rem;
+  }
+
+  .search-icon {
+    left: 10px;
+    font-size: 1rem;
+  }
+}
+
+/* 🔹 Aún más compacto (móviles muy pequeños) */
+@media (max-width: 480px) {
+  .header-left img.header-logo {
+    height: 28px;
+  }
+
+  .search-wrapper input {
+    max-width: 180px;
+    padding: 6px 10px 6px 32px;
+  }
+
+  .search-icon {
+    left: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   📱 RESPONSIVE MEJORADO PARA CELULARES Y TABLETS
+   ============================================================ */
+
+/* 🔹 Tablets y pantallas medianas (900px o menos) */
+@media (max-width: 900px) {
+  .header {
+    padding: 0 15px;
+    height: 65px;
+  }
+
+  .header-left img.header-logo {
+    height: 32px;
+  }
+
+  .search-wrapper input {
+    max-width: 220px;
+    font-size: 0.9rem;
+  }
+
+  .filter-section {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 80px 10px 20px;
+  }
+
+  .filter-section select,
+  .filter-section input {
+    flex: 1 1 150px;
+  }
+
+  .embalagens-item {
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   🧩 AJUSTE FINAL MODO VERTICAL (celulares normales)
+   ========================================================== */
+@media (max-width: 750px) and (orientation: portrait) {
+  .filter-section {
+    margin: 60px 8px 8px !important;
+    gap: 4px !important;
+  }
+
+  .filter-section select,
+  .filter-section input,
+  .filter-section button {
+    font-size: 0.8rem !important;
+    padding: 4px 8px !important;
+    height: 34px !important;
+    border-radius: 5px !important;
+    line-height: 1.2 !important;
+  }
+
+  .filter-section label {
+    font-size: 0.75rem !important;
+    margin-bottom: 2px;
+  }
+
+  .filter-date {
+    gap: 3px !important;
+  }
+
+  .main-content {
+    padding-top: 85px !important;
+  }
+
+  .embalagens-list {
+    padding: 12px !important;
+  }
+
+  .embalagens-item {
+    padding: 8px !important;
+    gap: 6px !important;
+  }
+
+  .embalagens-item img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .embalagens-info {
+    font-size: 0.82rem !important;
+  }
+}
+
+/* ==========================================================
+   📱 AJUSTE ESPECIAL MODO VERTICAL (400 px o menos)
+   ========================================================== */
+@media (max-width: 400px) and (orientation: portrait) {
+  .header {
+    height: 52px !important;
+    padding: 0 8px !important;
+  }
+
+  .header-left img.header-logo {
+    height: 24px !important;
+  }
+
+  .search-wrapper input {
+    max-width: 150px !important;
+    font-size: 0.8rem !important;
+    padding: 4px 8px 4px 26px !important;
+  }
+
+  .filter-section {
+    margin: 58px 6px 6px !important;
+    gap: 3px !important;
+  }
+
+  .filter-section select,
+  .filter-section input,
+  .filter-section button {
+    font-size: 0.75rem !important;
+    padding: 3px 6px !important;
+    height: 30px !important;
+    border-radius: 4px !important;
+  }
+
+  .filter-section label {
+    font-size: 0.7rem !important;
+  }
+
+  .embalagens-item {
+    padding: 7px !important;
+    gap: 5px !important;
+  }
+
+  .embalagens-item img {
+    width: 45px !important;
+    height: 45px !important;
+  }
+
+  .embalagens-info {
+    font-size: 0.78rem !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 🔹 Modo horizontal en celulares */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding: 0;
+  }
+
+  .header {
+    position: relative;
+    height: 60px;
+    padding: 0 12px;
+  }
+
+  .filter-section {
+    margin-top: 60px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .embalagens-list {
+    padding: 15px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .embalagens-item {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .embalagens-info {
+    font-size: 0.85rem;
+  }
+}
